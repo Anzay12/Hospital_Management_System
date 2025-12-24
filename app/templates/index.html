@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-6 mx-auto text-center">
+        <h1 class="mb-4"> Hospital Management System</h1>
+        <p class="lead mb-4">
+            A comprehensive web application for managing patients, doctors, appointments, and treatments
+        </p>
+
+        {% if not current_user.is_authenticated %}
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-4">Login</a>
+                <a href="{{ url_for('auth.patient_register') }}" class="btn btn-outline-secondary btn-lg px-4">Register as Patient</a>
+            </div>
+        {% else %}
+            <div class="alert alert-info" role="alert">
+                You are logged in as <strong>{{ current_user.name }}</strong> ({{ current_user.role|upper }})
+            </div>
+        {% endif %}
+
+        <div class="row mt-5 pt-5">
+            <div class="col-md-4">
+                <div class="stat-card blue">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Key Roles</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card green">
+                    <div class="stat-number">6+</div>
+                    <div class="stat-label">Specializations</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card orange">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 pt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">👨‍💼 Admin</h5>
+                <p class="card-text small">Manage doctors, patients, and appointments with full system control</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">👨‍⚕️ Doctor</h5>
+                <p class="card-text small">View appointments, manage availability, and provide treatment notes</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">👤 Patient</h5>
+                <p class="card-text small">Book appointments, view treatment history, and manage your health</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

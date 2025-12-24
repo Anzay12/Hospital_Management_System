@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Treatment History - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Treatment History</h1>
+    </div>
+</div>
+
+{% if appointments %}
+    <div class="timeline">
+        {% for appointment in appointments %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="card-title">
+                                Dr. {{ appointment.doctor.user.name }}
+                                <small class="text-muted">- {{ appointment.doctor.department.name }}</small>
+                            </h6>
+                            <p class="card-text small text-muted">{{ appointment.appointment_date.strftime('%B %d, %Y') }} at {{ appointment.appointment_time }}</p>
+
+                            {% if appointment.reason %}
+                                <p class="card-text small"><strong>Reason:</strong> {{ appointment.reason }}</p>
+                            {% endif %}
+
+                            {% if appointment.treatment %}
+                                <div class="mt-2">
+                                    <p class="card-text"><strong>Diagnosis:</strong></p>
+                                    <p class="card-text">{{ appointment.treatment.diagnosis }}</p>
+
+                                    <p class="card-text mt-2"><strong>Prescription:</strong></p>
+                                    <p class="card-text">{{ appointment.treatment.prescription }}</p>
+
+                                    {% if appointment.treatment.notes %}
+                                        <p class="card-text mt-2"><strong>Doctor's Notes:</strong></p>
+                                        <p class="card-text">{{ appointment.treatment.notes }}</p>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <span class="badge badge-{{ appointment.status.lower() }}">{{ appointment.status }}</span>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <div class="empty-state">
+            <div class="empty-state-icon">📋</div>
+            <p>No completed appointments yet</p>
+            <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary btn-sm">Book Your First Appointment</a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

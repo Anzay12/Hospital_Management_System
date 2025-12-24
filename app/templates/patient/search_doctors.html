@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Search Doctors - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Find a Doctor</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="GET" class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label">Specialization</label>
+                        <select name="specialization" class="form-select">
+                            <option value="">All Specializations</option>
+                            {% for dept in departments %}
+                                <option value="{{ dept.name }}" {% if selected == dept.name %}selected{% endif %}>{{ dept.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary w-100 mt-4">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if doctors %}
+    <div class="row">
+        {% for doctor in doctors %}
+            <div class="col-md-4 mb-3">
+                <div class="card doctor-card">
+                    <div class="card-body">
+                        <h6 class="card-title">Dr. {{ doctor.user.name }}</h6>
+                        <p class="card-text specialization">{{ doctor.department.name }}</p>
+                        <p class="card-text experience">
+                            <small>{{ doctor.experience_years }} years experience</small>
+                        </p>
+                        <p class="card-text small">
+                            <strong>License:</strong> {{ doctor.license_number }}
+                        </p>
+                        {% if doctor.bio %}
+                            <p class="card-text small">{{ doctor.bio[:100] }}...</p>
+                        {% endif %}
+                        <a href="{{ url_for('patient.view_doctor_profile', doctor_id=doctor.id) }}" class="btn btn-sm btn-primary w-100 mt-2">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        {% if selected %}
+            No doctors found in {{ selected }} department.
+        {% else %}
+            Please select a specialization above to view available doctors.
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

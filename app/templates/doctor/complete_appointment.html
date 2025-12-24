@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Appointment - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h1 class="mb-4">Complete Appointment</h1>
+
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Appointment Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Patient:</strong> {{ appointment.patient.user.name }}</p>
+                        <p><strong>Date:</strong> {{ appointment.appointment_date.strftime('%Y-%m-%d') }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Time:</strong> {{ appointment.appointment_time }}</p>
+                        <p><strong>Reason:</strong> {{ appointment.reason or '-' }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Treatment Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.diagnosis.label(class="form-label") }}
+                        {% if form.diagnosis.errors %}
+                            {{ form.diagnosis(class="form-control is-invalid", rows="4") }}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.diagnosis.errors %}{{ error }}<br>{% endfor %}
+                            </div>
+                        {% else %}
+                            {{ form.diagnosis(class="form-control", rows="4", placeholder="Enter diagnosis...") }}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.prescription.label(class="form-label") }}
+                        {% if form.prescription.errors %}
+                            {{ form.prescription(class="form-control is-invalid", rows="4") }}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.prescription.errors %}{{ error }}<br>{% endfor %}
+                            </div>
+                        {% else %}
+                            {{ form.prescription(class="form-control", rows="4", placeholder="Enter prescription...") }}
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.notes.label(class="form-label") }}
+                        {% if form.notes.errors %}
+                            {{ form.notes(class="form-control is-invalid", rows="3") }}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.notes.errors %}{{ error }}<br>{% endfor %}
+                            </div>
+                        {% else %}
+                            {{ form.notes(class="form-control", rows="3", placeholder="Additional notes (optional)...") }}
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        {{ form.submit(class="btn btn-success") }}
+                        <a href="{{ url_for('doctor.view_appointments') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

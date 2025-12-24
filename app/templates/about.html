@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}About - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-8 mx-auto">
+        <h1 class="mb-4">About Hospital Management System</h1>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Overview</h5>
+                <p class="card-text">
+                    The Hospital Management System (HMS) is a comprehensive web application designed to streamline
+                    hospital operations by managing patients, doctors, appointments, and treatments efficiently.
+                </p>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Key Features</h5>
+                <ul>
+                    <li>Role-based access control (Admin, Doctor, Patient)</li>
+                    <li>Doctor and patient management</li>
+                    <li>Appointment scheduling and tracking</li>
+                    <li>Treatment history and diagnosis records</li>
+                    <li>Department and specialization management</li>
+                    <li>Availability management for doctors</li>
+                    <li>Search functionality for doctors and patients</li>
+                    <li>Responsive and intuitive user interface</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Technology Stack</h5>
+                <ul>
+                    <li><strong>Backend:</strong> Flask (Python)</li>
+                    <li><strong>Database:</strong> SQLite</li>
+                    <li><strong>Frontend:</strong> HTML5, CSS3, Bootstrap 5</li>
+                    <li><strong>Authentication:</strong> Flask-Login</li>
+                    <li><strong>Forms:</strong> Flask-WTF</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Getting Started</h5>
+                <p class="card-text">
+                    <strong>Demo Admin Credentials:</strong><br>
+                    Email: admin@hospital.com<br>
+                    Password: admin123
+                </p>
+                <p class="card-text mt-3">
+                    You can register as a new patient or doctor and start using the system immediately.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

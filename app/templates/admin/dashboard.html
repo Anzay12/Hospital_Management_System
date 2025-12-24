@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="mb-4">Admin Dashboard</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-3">
+        <div class="stat-card blue">
+            <div class="stat-number">{{ total_doctors }}</div>
+            <div class="stat-label">Total Doctors</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card green">
+            <div class="stat-number">{{ total_patients }}</div>
+            <div class="stat-label">Total Patients</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card orange">
+            <div class="stat-number">{{ total_appointments }}</div>
+            <div class="stat-label">Total Appointments</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card red">
+            <div class="stat-number">{{ upcoming_appointments }}</div>
+            <div class="stat-label">Upcoming Appointments</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Management</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="{{ url_for('admin.manage_doctors') }}" class="list-group-item list-group-item-action">
+                         Manage Doctors
+                    </a>
+                    <a href="{{ url_for('admin.manage_patients') }}" class="list-group-item list-group-item-action">
+                         Manage Patients
+                    </a>
+                    <a href="{{ url_for('admin.manage_appointments') }}" class="list-group-item list-group-item-action">
+                         View Appointments
+                    </a>
+                    <a href="{{ url_for('admin.search') }}" class="list-group-item list-group-item-action">
+                         Search Users
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">System Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>System Status:</strong> <span class="status-indicator active"></span> Operational</p>
+                <p><strong>Database:</strong> SQLite</p>
+                <p><strong>Departments:</strong> 6 Active</p>
+                <p><strong>Version:</strong> 1.0.0</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

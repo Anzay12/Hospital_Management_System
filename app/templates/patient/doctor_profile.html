@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Profile - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <a href="{{ url_for('patient.search_doctors') }}" class="btn btn-outline-secondary btn-sm mb-3">← Back</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="mb-0">Dr. {{ doctor.user.name }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Department:</strong> {{ doctor.department.name }}</p>
+                        <p><strong>Experience:</strong> {{ doctor.experience_years }} years</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>License #:</strong> {{ doctor.license_number }}</p>
+                        <p><strong>Email:</strong> {{ doctor.user.email }}</p>
+                    </div>
+                </div>
+
+                {% if doctor.bio %}
+                    <div class="mt-3">
+                        <h6>About</h6>
+                        <p>{{ doctor.bio }}</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if availabilities %}
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Available Time Slots (Next 7 Days)</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time Slot</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for availability in availabilities %}
+                                    <tr>
+                                        <td>{{ availability.available_date.strftime('%Y-%m-%d') }}</td>
+                                        <td>{{ availability.start_time }} - {{ availability.end_time }}</td>
+                                        <td>
+                                            <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-sm btn-primary">Book</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                This doctor has no available time slots in the next 7 days. Please check back later.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Book</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Ready to book an appointment?</p>
+                <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-primary w-100">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

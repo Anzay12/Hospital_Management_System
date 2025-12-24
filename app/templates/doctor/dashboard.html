@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1 class="mb-4">Doctor Dashboard</h1>
+        <p class="lead">Welcome, Dr. {{ doctor.user.name }}</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="stat-card blue">
+            <div class="stat-number">{{ appointments|length }}</div>
+            <div class="stat-label">Upcoming This Week</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card green">
+            <div class="stat-number">{{ total_patients }}</div>
+            <div class="stat-label">Patients</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card orange">
+            <div class="stat-number">{{ doctor.department.name }}</div>
+            <div class="stat-label">Department</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="{{ url_for('doctor.view_appointments') }}" class="list-group-item list-group-item-action">
+                        📅 View All Appointments
+                    </a>
+                    <a href="{{ url_for('doctor.view_patients') }}" class="list-group-item list-group-item-action">
+                        👥 View Patients
+                    </a>
+                    <a href="{{ url_for('doctor.manage_availability') }}" class="list-group-item list-group-item-action">
+                        ⏰ Manage Availability
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Upcoming Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    <div class="list-group">
+                        {% for appointment in appointments[:5] %}
+                            <a href="{{ url_for('doctor.patient_history', patient_id=appointment.patient_id) }}" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ appointment.patient.user.name }}</h6>
+                                    <small>{{ appointment.appointment_date.strftime('%Y-%m-%d') }} at {{ appointment.appointment_time }}</small>
+                                </div>
+                                <p class="mb-1 small">{{ appointment.reason or 'No reason specified' }}</p>
+                            </a>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">No upcoming appointments this week</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

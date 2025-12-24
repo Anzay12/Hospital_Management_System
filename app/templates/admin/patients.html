@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Patients - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Manage Patients</h1>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Gender</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if patients.items %}
+                {% for patient in patients.items %}
+                    <tr>
+                        <td>{{ patient.user.name }}</td>
+                        <td>{{ patient.user.email }}</td>
+                        <td>{{ patient.user.phone }}</td>
+                        <td>{{ {'M': 'Male', 'F': 'Female', 'O': 'Other'}.get(patient.gender, 'N/A') }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.edit_patient', patient_id=patient.id) }}" class="btn btn-sm btn-info">Edit</a>
+                            <form method="POST" action="{{ url_for('admin.delete_patient', patient_id=patient.id) }}" style="display:inline;" onsubmit="return confirmDelete('{{ patient.user.name }}')">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-4">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">👥</div>
+                            <p>No patients found</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+{% if patients.pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if patients.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.manage_patients', page=patients.prev_num) }}">Previous</a>
+                </li>
+            {% endif %}
+
+            {% for page_num in patients.iter_pages() %}
+                {% if page_num %}
+                    {% if page_num == patients.page %}
+                        <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('admin.manage_patients', page=page_num) }}">{{ page_num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if patients.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('admin.manage_patients', page=patients.next_num) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}

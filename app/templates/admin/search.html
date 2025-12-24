@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Search - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1>Search Users</h1>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6 mx-auto">
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.search_type.label(class="form-label") }}
+                        {{ form.search_type(class="form-select") }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.search_query.label(class="form-label") }}
+                        {% if form.search_query.errors %}
+                            {{ form.search_query(class="form-control is-invalid") }}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.search_query.errors %}{{ error }}<br>{% endfor %}
+                            </div>
+                        {% else %}
+                            {{ form.search_query(class="form-control", placeholder="Enter search term...") }}
+                        {% endif %}
+                    </div>
+
+                    {{ form.submit(class="btn btn-primary w-100") }}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if results %}
+    {% if results.get('doctors') or results.get('patients') %}
+        <h3>Search Results</h3>
+
+        {% if results.get('doctors') %}
+            <h5 class="mt-4">Doctors</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>License #</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doctor in results.doctors %}
+                            <tr>
+                                <td>{{ doctor.user.name }}</td>
+                                <td>{{ doctor.user.email }}</td>
+                                <td>{{ doctor.department.name }}</td>
+                                <td>{{ doctor.license_number }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if results.get('patients') %}
+            <h5 class="mt-4">Patients</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Gender</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for patient in results.patients %}
+                            <tr>
+                                <td>{{ patient.user.name }}</td>
+                                <td>{{ patient.user.email }}</td>
+                                <td>{{ patient.user.phone }}</td>
+                                <td>{{ {'M': 'Male', 'F': 'Female', 'O': 'Other'}.get(patient.gender, 'N/A') }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+
+        {% if results.get('users') %}
+            <h5 class="mt-4">Users</h5>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in results.users %}
+                            <tr>
+                                <td>{{ user.name }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>{{ user.phone }}</td>
+                                <td><span class="badge bg-primary">{{ user.role|upper }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info">
+            No results found.
+        </div>
+    {% endif %}
+{% endif %}
+{% endblock %}

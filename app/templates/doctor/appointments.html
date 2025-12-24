@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Appointments - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>Appointments</h1>
+    </div>
+    <div class="col-md-4">
+        <div class="btn-group w-100" role="group">
+            <a href="{{ url_for('doctor.view_appointments', status='all') }}" class="btn btn-{{ 'primary' if status == 'all' else 'outline-primary' }} btn-sm">All</a>
+            <a href="{{ url_for('doctor.view_appointments', status='Booked') }}" class="btn btn-{{ 'primary' if status == 'Booked' else 'outline-primary' }} btn-sm">Booked</a>
+            <a href="{{ url_for('doctor.view_appointments', status='Completed') }}" class="btn btn-{{ 'primary' if status == 'Completed' else 'outline-primary' }} btn-sm">Completed</a>
+            <a href="{{ url_for('doctor.view_appointments', status='Cancelled') }}" class="btn btn-{{ 'primary' if status == 'Cancelled' else 'outline-primary' }} btn-sm">Cancelled</a>
+        </div>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if appointments.items %}
+                {% for appointment in appointments.items %}
+                    <tr>
+                        <td>{{ appointment.patient.user.name }}</td>
+                        <td>{{ appointment.appointment_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ appointment.appointment_time }}</td>
+                        <td>{{ appointment.reason or '-' }}</td>
+                        <td>
+                            <span class="badge badge-{{ appointment.status.lower() }}">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('doctor.patient_history', patient_id=appointment.patient_id) }}" class="btn btn-sm btn-info">View History</a>
+                            {% if appointment.status == 'Booked' %}
+                                <a href="{{ url_for('doctor.complete_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-success">Complete</a>
+                                <form method="POST" action="{{ url_for('doctor.cancel_appointment', appointment_id=appointment.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Cancel this appointment?')">Cancel</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center py-4">
+                        <div class="empty-state">
+                            <div class="empty-state-icon">📅</div>
+                            <p>No appointments found</p>
+                        </div>
+                    </td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% if appointments.pages > 1 %}
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            {% if appointments.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('doctor.view_appointments', status=status, page=appointments.prev_num) }}">Previous</a>
+                </li>
+            {% endif %}
+
+            {% for page_num in appointments.iter_pages() %}
+                {% if page_num %}
+                    {% if page_num == appointments.page %}
+                        <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                    {% else %}
+                        <li class="page-item"><a class="page-link" href="{{ url_for('doctor.view_appointments', status=status, page=page_num) }}">{{ page_num }}</a></li>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+
+            {% if appointments.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('doctor.view_appointments', status=status, page=appointments.next_num) }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}

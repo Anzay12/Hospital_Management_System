@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Registration - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="register-container">
+    <div class="card register-card">
+        <div class="card-header bg-primary">
+            <h2 class="text-white">Patient Registration</h2>
+        </div>
+        <div class="card-body">
+            <form method="POST" novalidate>
+                {{ form.hidden_tag() }}
+                
+                <div class="mb-3">
+                    {{ form.name.label(class="form-label") }}
+                    {% if form.name.errors %}
+                        {{ form.name(class="form-control is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.name.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.name(class="form-control") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {% if form.email.errors %}
+                        {{ form.email(class="form-control is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.email.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.email(class="form-control") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.phone.label(class="form-label") }}
+                    {% if form.phone.errors %}
+                        {{ form.phone(class="form-control is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.phone.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.phone(class="form-control") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.password.label(class="form-label") }}
+                    {% if form.password.errors %}
+                        {{ form.password(class="form-control is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.password.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.password(class="form-control") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.confirm_password.label(class="form-label") }}
+                    {% if form.confirm_password.errors %}
+                        {{ form.confirm_password(class="form-control is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.confirm_password.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.confirm_password(class="form-control") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.date_of_birth.label(class="form-label") }}
+                    {% if form.date_of_birth.errors %}
+                        {{ form.date_of_birth(class="form-control is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.date_of_birth.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.date_of_birth(class="form-control", type="date") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.gender.label(class="form-label") }}
+                    {% if form.gender.errors %}
+                        {{ form.gender(class="form-select is-invalid") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.gender.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.gender(class="form-select") }}
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.address.label(class="form-label") }}
+                    {% if form.address.errors %}
+                        {{ form.address(class="form-control is-invalid", rows="3") }}
+                        <div class="invalid-feedback d-block">
+                            {% for error in form.address.errors %}{{ error }}<br>{% endfor %}
+                        </div>
+                    {% else %}
+                        {{ form.address(class="form-control", rows="3") }}
+                    {% endif %}
+                </div>
+
+                {{ form.submit(class="btn btn-primary w-100") }}
+            </form>
+
+            <hr>
+
+            <p class="text-center mt-3">
+                Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
