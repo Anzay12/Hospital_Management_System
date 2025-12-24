@@ -122,16 +122,16 @@ The SQLite database (`hospital_management.db`) is created automatically when you
 
 ## Key Functionalities
 
-✅ Role-based access control
-✅ Appointment scheduling with conflict prevention
-✅ Doctor availability management (7-day system)
-✅ Treatment history tracking
-✅ Responsive Bootstrap UI
-✅ Form validation (frontend & backend)
-✅ Search functionality for doctors and patients
-✅ Status tracking (Booked → Completed → Cancelled)
-✅ Patient-Doctor relationship management
-✅ Automatic database creation on startup
+ Role-based access control
+ Appointment scheduling with conflict prevention
+ Doctor availability management (7-day system)
+ Treatment history tracking
+ Responsive Bootstrap UI
+ Form validation (frontend & backend)
+ Search functionality for doctors and patients
+ Status tracking (Booked → Completed → Cancelled)
+ Patient-Doctor relationship management
+ Automatic database creation on startup
 
 ## Project Structure
 
@@ -172,25 +172,25 @@ mad1_2/
 ## Features Implemented
 
 ### Core Features
-- ✅ Admin pre-existing account created programmatically
-- ✅ Doctor management (add, update, delete)
-- ✅ Patient management (add, update, delete)
-- ✅ Appointment booking and management
-- ✅ Treatment history with diagnosis & prescriptions
-- ✅ Department/Specialization management
-- ✅ Doctor availability (7-day system)
-- ✅ Search functionality (by name, email, phone, specialization)
-- ✅ Status tracking (Booked, Completed, Cancelled)
-- ✅ Prevent duplicate appointments at same time for same doctor
+-  Admin pre-existing account created programmatically
+-  Doctor management (add, update, delete)
+-  Patient management (add, update, delete)
+-  Appointment booking and management
+-  Treatment history with diagnosis & prescriptions
+-  Department/Specialization management
+-  Doctor availability (7-day system)
+-  Search functionality (by name, email, phone, specialization)
+-  Status tracking (Booked, Completed, Cancelled)
+-  Prevent duplicate appointments at same time for same doctor
 
 ### Additional Features
-- ✅ Beautiful and responsive Bootstrap UI
-- ✅ Frontend form validation (HTML5)
-- ✅ Backend validation in controllers
-- ✅ Flash messages for user feedback
-- ✅ Pagination for large datasets
-- ✅ Role-based navigation
-- ✅ Patient-Doctor appointment history
+-  Beautiful and responsive Bootstrap UI
+-  Frontend form validation (HTML5)
+-  Backend validation in controllers
+-  Flash messages for user feedback
+-  Pagination for large datasets
+-  Role-based navigation
+-  Patient-Doctor appointment history
 
 ## Troubleshooting
 
@@ -231,4 +231,4 @@ For issues or questions, please refer to the documentation or create an issue in
 
 ---
 
-**Happy coding! 🏥**
+
